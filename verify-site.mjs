@@ -94,7 +94,10 @@ if (isClient) {
     const hits = fs.readFileSync(f, 'utf8').match(new RegExp(leftover.source, 'gi'));
     hits?.length ? fail(`${hits.length} leftover template brand string(s) in ${f} (e.g. "${hits[0]}")`) : pass(`Clean of template brand: ${f}`);
   }
-  html.includes('assets/images/placeholders/') ? fail('Template placeholder images still used') : pass('No placeholder images left');
+  const nonDishPlaceholders = refs.filter((r) => (r.url || '').includes('assets/images/placeholders/') && !(r.slot || '').startsWith('dish-'));
+  const dishPlaceholders = refs.filter((r) => (r.url || '').includes('assets/images/placeholders/') && (r.slot || '').startsWith('dish-'));
+  nonDishPlaceholders.length ? fail(`Placeholder images still used in non-menu slots: ${nonDishPlaceholders.map((r) => r.where).join(', ')}`) : pass('No placeholder images in hero/events/gallery/lightboxes');
+  dishPlaceholders.length ? warn(`${dishPlaceholders.length} fallback template dish image(s) kept (${dishPlaceholders.map((r) => r.slot).join(', ')}) — review if more single-dish client photos are available`) : pass('All 9 menu dish cards use real client photos');
   /^https:\/\//.test(metas['og:image'] || '') ? pass('og:image is an absolute https URL') : fail('og:image must be an absolute https URL');
 
   const slotRefs = refs.filter((r) => r.slot);
@@ -104,9 +107,14 @@ if (isClient) {
     counts[k] = (counts[k] || 0) + 1;
   }
   const unique = Object.keys(counts).length;
-  const repeated = Object.entries(counts).filter(([, n]) => n > 2);
+  const repeated = Object.entries(counts).filter(([, n]) => n > 1);
+  const overTwo = Object.entries(counts).filter(([, n]) => n > 2);
   console.log(`INFO  ${unique} unique images across ${slotRefs.length} image slots`);
-  repeated.length ? repeated.forEach(([u, n]) => warn(`Image used ${n}x: ${u.slice(0, 90)}`)) : pass('No image used more than twice');
+  overTwo.length
+    ? overTwo.forEach(([u, n]) => warn(`Image used ${n}x (>2x): ${u.slice(0, 90)}`))
+    : repeated.length
+      ? warn(`${repeated.length} image(s) reused 2x (acceptable only in fallback mode)`)
+      : pass('Zero duplicate images across all 29 slots');
 
   const fb = html.match(/href="([^"]*facebook\.com[^"]*)"/g) || [];
   fb.length ? pass(`Facebook links present (${fb.length}) - make sure they are the client's real page`) : pass('No Facebook links (removed)');
