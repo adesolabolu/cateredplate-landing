@@ -1,0 +1,12 @@
+/* Client Brand Palette — override per client from their logo / brand colors.
+   Loaded after main.css and eko-extras.css so updating these variables re-themes the entire site. */
+:root {
+  --colors--neutral-2: #19522f;
+  --eko-brand-rgb: 25, 82, 47;
+  --colors--neutral-1: #0c2214;
+  --colors--neutral-3: #306344;
+  --colors--primary: #d9e45a;
+  --eko-accent-rgb: 217, 228, 90;
+  --colors--bg-color: #fef8e0;
+  --eko-bg-rgb: 254, 248, 224;
+}

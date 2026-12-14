@@ -1,0 +1,631 @@
+/* Eko Table — Clean Nigerian Catering Template Enhancements
+   Matches Eko Table's cream (var(--colors--bg-color, #fef8e0)), forest green (var(--colors--neutral-2, #19522f)), and lime (var(--colors--primary, #d9e45a)) palette */
+
+html {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.page-wrapper {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Navbar: Instagram icon beside Book Now (desktop & mobile) */
+.nav-menu-right-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.eko-nav-ig-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1.5px solid var(--colors--neutral-2, #19522f);
+  color: var(--colors--neutral-2, #19522f);
+  background-color: transparent;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.eko-nav-ig-link:hover {
+  background-color: var(--colors--neutral-2, #19522f);
+  color: var(--colors--primary, #d9e45a);
+  transform: translateY(-1px);
+}
+
+.eko-nav-ig-link svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.eko-mobile-drawer-socials {
+  display: none;
+}
+
+/* Uniform Rounded Hero Food Marquee */
+.eko-hero-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0 8px;
+}
+
+.eko-hero-marquee .hero-image-block {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  padding-right: 24px;
+  width: max-content;
+  will-change: transform;
+  animation: ekoHeroMarquee 38s linear infinite;
+}
+
+.eko-hero-marquee:hover .hero-image-block {
+  animation-play-state: paused;
+}
+
+.eko-hero-marquee .hero-image-wrapper,
+.eko-hero-marquee .hero-image-wrapper._02,
+.eko-hero-marquee .hero-image-wrapper._03,
+.eko-hero-marquee .hero-image-wrapper._04 {
+  width: 340px !important;
+  max-width: 340px !important;
+  height: 360px !important;
+  border-radius: 24px !important;
+  background-color: var(--colors--neutral-2, #19522f);
+  overflow: hidden;
+  flex: none;
+  box-shadow: 0 10px 28px rgba(var(--eko-brand-rgb, 25, 82, 47), 0.12);
+}
+
+.eko-hero-marquee .hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes ekoHeroMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* How Ordering Works Section (#how-it-works) */
+.eko-process-section {
+  padding: 96px 0;
+  background-color: var(--colors--neutral-2, #19522f);
+  color: var(--colors--bg-color, #fef8e0);
+}
+
+.eko-process-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.eko-process-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--colors--primary, #d9e45a);
+  margin-bottom: 10px;
+}
+
+.eko-process-heading {
+  font-family: Lora, Sedan, Georgia, serif;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.12;
+  font-weight: 500;
+  color: var(--colors--bg-color, #fef8e0);
+  margin: 0 0 12px 0;
+}
+
+.eko-process-sub {
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(var(--eko-bg-rgb, 254, 248, 224), 0.85);
+  max-width: 600px;
+  margin: 0;
+}
+
+.eko-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.eko-process-card {
+  background-color: rgba(var(--eko-bg-rgb, 254, 248, 224), 0.06);
+  border: 1px solid rgba(var(--eko-bg-rgb, 254, 248, 224), 0.16);
+  border-radius: 22px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.eko-process-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--eko-accent-rgb, 217, 228, 90), 0.55);
+  background-color: rgba(var(--eko-bg-rgb, 254, 248, 224), 0.1);
+}
+
+.eko-process-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.eko-process-num {
+  font-family: Lora, Sedan, Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--colors--primary, #d9e45a);
+}
+
+.eko-process-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(var(--eko-accent-rgb, 217, 228, 90), 0.16);
+  color: var(--colors--primary, #d9e45a);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.eko-process-title {
+  font-family: Lora, Sedan, Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--colors--bg-color, #fef8e0);
+  margin: 4px 0 0 0;
+}
+
+.eko-process-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(var(--eko-bg-rgb, 254, 248, 224), 0.84);
+  margin: 0;
+}
+
+.eko-process-footer {
+  margin-top: 36px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.eko-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  background-color: var(--colors--primary, #d9e45a);
+  color: var(--colors--neutral-2, #19522f);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid var(--colors--primary, #d9e45a);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.eko-pill-cta:hover {
+  background-color: var(--colors--bg-color, #fef8e0);
+  border-color: var(--colors--bg-color, #fef8e0);
+  color: var(--colors--neutral-2, #19522f);
+  transform: translateY(-2px);
+}
+
+.eko-pill-cta.is-dark {
+  background-color: var(--colors--neutral-2, #19522f);
+  border-color: var(--colors--neutral-2, #19522f);
+  color: var(--colors--bg-color, #fef8e0);
+}
+
+.eko-pill-cta.is-dark:hover {
+  background-color: var(--colors--primary, #d9e45a);
+  border-color: var(--colors--primary, #d9e45a);
+  color: var(--colors--neutral-2, #19522f);
+}
+
+/* FAQ Accordion Section (#faq) */
+.eko-faq-section {
+  padding: 92px 0 56px;
+}
+
+.eko-faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.eko-faq-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--colors--neutral-2, #19522f);
+  opacity: 0.75;
+  margin-bottom: 10px;
+}
+
+.eko-faq-heading {
+  font-family: Lora, Sedan, Georgia, serif;
+  font-size: clamp(32px, 3.8vw, 48px);
+  line-height: 1.12;
+  font-weight: 500;
+  color: var(--colors--neutral-2, #19522f);
+  margin: 0 0 14px 0;
+}
+
+.eko-faq-sub {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--colors--neutral-3, #306344);
+  margin: 0 0 24px 0;
+}
+
+.eko-faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(var(--eko-brand-rgb, 25, 82, 47), 0.2);
+}
+
+.eko-faq-item {
+  border-bottom: 1px solid rgba(var(--eko-brand-rgb, 25, 82, 47), 0.2);
+}
+
+.eko-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--colors--neutral-2, #19522f);
+}
+
+.eko-faq-q {
+  font-family: Lora, Sedan, Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--colors--neutral-2, #19522f);
+}
+
+.eko-faq-icon {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1.5px solid rgba(var(--eko-brand-rgb, 25, 82, 47), 0.35);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.eko-faq-icon::before,
+.eko-faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 1.8px;
+  background-color: var(--colors--neutral-2, #19522f);
+  transform: translate(-50%, -50%);
+  transition: transform 0.22s ease, opacity 0.22s ease, background-color 0.2s ease;
+}
+
+.eko-faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.eko-faq-item.is-open .eko-faq-icon {
+  background-color: var(--colors--neutral-2, #19522f);
+  border-color: var(--colors--neutral-2, #19522f);
+}
+
+.eko-faq-item.is-open .eko-faq-icon::before {
+  background-color: var(--colors--primary, #d9e45a);
+}
+
+.eko-faq-item.is-open .eko-faq-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+  background-color: var(--colors--primary, #d9e45a);
+}
+
+.eko-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.26s ease;
+}
+
+.eko-faq-item.is-open .eko-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.eko-faq-a {
+  overflow: hidden;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--colors--neutral-3, #306344);
+  padding-bottom: 0;
+  transition: padding-bottom 0.26s ease;
+}
+
+.eko-faq-item.is-open .eko-faq-a {
+  padding-bottom: 20px;
+}
+
+/* Floating WhatsApp Button — Bottom Right */
+.eko-whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9900;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 999px;
+  background-color: #25d366;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 10px 28px rgba(17, 46, 28, 0.26);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.eko-whatsapp-float:hover {
+  background-color: #1ebe5b;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(17, 46, 28, 0.34);
+}
+
+.eko-whatsapp-float svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Smooth directional reveal animations */
+.eko-reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.eko-reveal-ready [data-reveal="left"] {
+  transform: translate3d(-32px, 0, 0);
+}
+
+.eko-reveal-ready [data-reveal="right"] {
+  transform: translate3d(32px, 0, 0);
+}
+
+.eko-reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Responsive Tablet & Mobile Polish */
+@media screen and (max-width: 991px) {
+  .eko-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eko-faq-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Keep Logo left, Instagram + Book Now + Hamburger neatly aligned on right */
+  .nav-menu-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-logo-link {
+    order: 1;
+    max-width: 170px;
+    flex-shrink: 1;
+  }
+
+  .nav-menu-right-wrap {
+    order: 2;
+    margin-left: auto;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-menu-button {
+    order: 3;
+    flex-shrink: 0;
+  }
+
+  .eko-mobile-drawer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 0 8px;
+    margin-top: 12px;
+    border-top: 1px solid rgba(var(--eko-brand-rgb, 25, 82, 47), 0.16);
+  }
+
+  .eko-drawer-social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--colors--neutral-2, #19522f);
+    color: var(--colors--neutral-2, #19522f);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .eko-drawer-social-pill svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .top-bar-item-wrap {
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 8px 0;
+    justify-content: center;
+  }
+
+  .top-bar-text {
+    font-size: 12.5px;
+  }
+
+  .brand-logo-link {
+    max-width: 138px;
+  }
+
+  .brand-logo {
+    width: 100%;
+    height: auto;
+  }
+
+  .eko-nav-ig-link {
+    width: 34px;
+    height: 34px;
+  }
+
+  .eko-nav-ig-link svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .nav-menu-right-wrap .button-primary {
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .eko-hero-marquee .hero-image-block {
+    gap: 14px;
+    padding-right: 14px;
+    animation-duration: 28s;
+  }
+
+  .eko-hero-marquee .hero-image-wrapper,
+  .eko-hero-marquee .hero-image-wrapper._02,
+  .eko-hero-marquee .hero-image-wrapper._03,
+  .eko-hero-marquee .hero-image-wrapper._04 {
+    width: 225px !important;
+    max-width: 225px !important;
+    height: 245px !important;
+    border-radius: 18px !important;
+  }
+
+  .eko-process-section {
+    padding: 64px 0;
+  }
+
+  .eko-process-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .eko-process-card {
+    padding: 22px 20px;
+  }
+
+  .eko-faq-section {
+    padding: 64px 0 40px;
+  }
+
+  .eko-faq-q {
+    font-size: 17.5px;
+  }
+
+  .eko-whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .eko-whatsapp-float-label {
+    display: none;
+  }
+
+  .footer-text-wrap {
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .footer-link-wrap {
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  .footer-block {
+    padding-bottom: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eko-reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .eko-hero-marquee .hero-image-block {
+    animation: none;
+  }
+}
